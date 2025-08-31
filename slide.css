@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  padding: 0;
+  background:burlywood;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.slider {
+  position:relative;
+  width: 400px; 
+  height: 250px;
+  transform-style: preserve-3d;
+  animation: rotate 25s infinite linear;
+}
+
+.slide {
+  position: absolute;
+  width: 400px;
+  height: 250px;
+  left: 0;
+  top: 0;
+}
+
+.slide img {
+  width: 50%;
+  height: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  box-shadow:lightgrey;
+}
+
+/* Position each image in a circle */
+.slide:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
+.slide:nth-child(2) { transform: rotateY(72deg) translateZ(400px); }
+.slide:nth-child(3) { transform: rotateY(144deg) translateZ(400px); }
+.slide:nth-child(4) { transform: rotateY(216deg) translateZ(400px); }
+.slide:nth-child(5) { transform: rotateY(288deg) translateZ(400px); }
+
+/* Animation to rotate the whole slider */
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
